@@ -3,7 +3,7 @@ import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
   title: "Kontakt",
-  description: "Ozvite sa mi — prvá konzultácia je nezáväzná a bezplatná.",
+  description: "Ozvite sa nám — prvá konzultácia je nezáväzná a bezplatná.",
 };
 
 export default function ContactPage() {

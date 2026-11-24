@@ -10,7 +10,7 @@ export function ContactSection() {
         <div>
           <h2 className="text-3xl md:text-4xl">Kontakt</h2>
           <p className="mt-4 max-w-md text-muted">
-            Máte otázku, alebo chcete začať spoluprácu? Napíšte mi. Prvá
+            Máte otázku alebo chcete začať spoluprácu? Napíšte nám. Prvá
             konzultácia je vždy nezáväzná a bezplatná.
           </p>
 

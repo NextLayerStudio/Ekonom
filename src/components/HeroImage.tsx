@@ -5,7 +5,7 @@ export function HeroImage() {
   return (
     <div className="relative w-full">
       <div
-        className="absolute -right-4 bottom-6 hidden h-[90%] w-[90%] rounded-[1.75rem] border border-line bg-white lg:block"
+        className="absolute -right-4 bottom-6 hidden h-[90%] w-[90%] rounded-[1.75rem] border border-line bg-cream-dark lg:block"
         aria-hidden
       />
 

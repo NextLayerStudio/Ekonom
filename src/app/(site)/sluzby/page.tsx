@@ -10,33 +10,62 @@ import { inter } from "@/lib/fonts";
 export const metadata: Metadata = {
   title: "Služby",
   description:
-    "Účtovníctvo, mzdy, dane, finančné výkazy, zakladanie firmy a ekonomické poradenstvo pre firmy.",
+    "Účtovníctvo, mzdová agenda, dane, finančné výkazy a ekonomické poradenstvo pre firmy.",
 };
+
+const howWeWork = [
+  <>
+    Naším cieľom je spracovávanie účtovníctva výlučne v elektronickej podobe a
+    na mesačnej báze.
+  </>,
+  <>
+    Pri priebežnom účtovaní Vám vieme omnoho ľahšie poskytnúť obraz
+    spoločnosti, pravdepodobnú výšku daní a všeobecne efektívnejšie reagovať na
+    vzniknuté situácie (napr. pri prekročení obratu na platcu DPH je len 5
+    pracovných dní na podanie registrácie).
+  </>,
+  <>
+    Z tohto dôvodu naše ceny zahŕňajú všetky dane, ktoré sa bežne platia počas
+    celého roka (daň z motorových vozidiel, daň z dividend, daň z príjmov
+    právnických osôb). Tým pádom mesačne platíte{" "}
+    <strong>sumu, ktorá závisí od náročnosti</strong> (počtu účtovných položiek)
+    a <strong>spracovania jednotlivých daní</strong> (daň zo závislej činnosti,
+    DPH). Po spracovaní DPPO a účtovnej závierky na začiatku ďalšieho roka
+    neplatíte žiadnu extra sumu.
+  </>,
+  <>
+    Spolupracujeme so spoločnosťou Doklado — vďaka tomuto prepojeniu
+    zabezpečíme pre Vás e-faktúru na prijímanie aj odosielanie. Máte niekoľko
+    jednoduchých možností na odovzdávanie dokladov a je len na Vás, ktorú si
+    vyberiete. Prehľad o svojej spoločnosti a účtovníctve máte na mesačnej
+    báze.
+  </>,
+];
 
 export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#fafafa] to-white py-28 md:py-40 lg:min-h-[480px] lg:py-48 xl:min-h-[540px] xl:py-52">
+      <section className="relative overflow-hidden bg-gradient-to-b from-cream-dark to-cream py-28 md:py-40 lg:min-h-[480px] lg:py-48 xl:min-h-[540px] xl:py-52">
         <Container className="flex flex-col justify-center">
           <span className="mb-3 inline-block text-xs uppercase tracking-[0.25em] text-muted">
             Služby
           </span>
           <h1 className="max-w-3xl text-4xl leading-[1.1] md:text-6xl">
-            Komplexný ekonomický servis pre <span className="bg-brand px-2">vašu firmu</span>
+            Komplexný ekonomický servis pre <span className="bg-brand px-2">Vašu firmu</span>
           </h1>
           <p className={`${inter.className} mt-6 max-w-xl text-lg text-muted`}>
-            Postaráte sa o biznis a o ekonomiku sa postarám ja. Od jednoduchého
-            účtovníctva až po strategické finančné rozhodnutia.
+            Vy sa staráte o Váš biznis, vedenie účtovníctva až po otázky
+            strategického rozhodovania sú v našich rukách.
           </p>
         </Container>
       </section>
 
       <section className="border-t border-line py-12 md:py-16">
         <Container>
-          <p className="mx-auto max-w-2xl text-center text-lg leading-relaxed text-ink md:text-xl">
+          <p className="text-justify-center mx-auto max-w-2xl text-lg leading-relaxed text-ink md:text-xl">
             Každá firma je iná. Niektorí potrebujú len spracovanie faktúr, iní
-            chcú plnohodnotného finančného partnera. U mňa si vyberiete presne
+            chcú plnohodnotného finančného partnera. U nás si vyberiete presne
             to, čo potrebujete — nič navyše, nič chýbajúce.
           </p>
         </Container>
@@ -101,8 +130,26 @@ export default function ServicesPage() {
         </Container>
       </section>
 
+      {/* How we work */}
+      <section className="border-t border-line bg-cream-dark py-20 md:py-28">
+        <Container>
+          <SectionHeading eyebrow="O spoločnosti" title="Ako pracujeme" />
+          <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {howWeWork.map((item, i) => (
+              <li
+                key={i}
+                className="flex gap-4 rounded-2xl border border-line bg-white p-7 leading-relaxed text-ink md:p-8"
+              >
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" />
+                <span className="text-justify">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {/* Process */}
-      <section className="border-t border-line bg-[#fafafa] py-20 md:py-28">
+      <section className="border-t border-line py-20 md:py-28">
         <Container className="max-w-7xl px-4 md:px-8 lg:max-w-[1480px] lg:px-10">
           <SectionHeading eyebrow="Postup" title="Ako vyzerá spolupráca" />
           <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 xl:gap-8">
@@ -118,6 +165,28 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* Pricing teaser */}
+      <section className="border-t border-line bg-cream-dark py-16 md:py-20">
+        <Container className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <span className="mb-3 inline-block text-xs uppercase tracking-[0.25em] text-muted">
+              Cenník
+            </span>
+            <h2 className="text-3xl md:text-4xl">
+              Mesačný paušál od{" "}
+              <span className="bg-brand px-1.5">80 €</span>
+            </h2>
+            <p className={`${inter.className} mt-4 text-muted`}>
+              Transparentná cena bez skrytých poplatkov. Balíček prispôsobíme
+              potrebám Vašej firmy.
+            </p>
+          </div>
+          <ButtonLink href="/cennik" className="px-10 py-4 font-semibold">
+            Zobraziť cenník
+          </ButtonLink>
         </Container>
       </section>
 

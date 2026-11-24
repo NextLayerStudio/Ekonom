@@ -22,7 +22,7 @@ kým nepripojíte Neon.
 ## Štruktúra
 
 - `src/app/(site)/` — verejný web
-  - `/` domov, `/o-firme`, `/sluzby`, `/blog`, `/blog/[slug]`, `/kontakt`
+  - `/` domov, `/o-firme`, `/sluzby`, `/cennik`, `/blog`, `/blog/[slug]`, `/kontakt`
 - `src/app/admin/` — administrácia (prihlásenie + správa blogu)
   - `/admin/login`, `/admin` (prehľad), `/admin/posts/new`, `/admin/posts/[id]/edit`
 - `src/app/api/` — API routes (kontakt, auth, blog CRUD)

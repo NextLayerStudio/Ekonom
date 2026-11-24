@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 
@@ -38,9 +39,9 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="rounded-2xl border border-line bg-white p-8">
-        <h3 className="text-2xl">Ďakujem za správu!</h3>
+        <h3 className="text-2xl">Ďakujeme za správu!</h3>
         <p className="mt-2 text-muted">
-          Ozvem sa vám čo najskôr, zvyčajne do 24 hodín.
+          Ozveme sa Vám čo najskôr, zvyčajne do 24 hodín.
         </p>
         <Button
           variant="outline"
@@ -74,6 +75,27 @@ export function ContactForm() {
             className="rounded-lg border border-line bg-white px-4 py-3 text-ink outline-none transition-colors focus:border-ink"
           />
         </div>
+
+        <label className="mt-2 flex cursor-pointer items-start gap-3 text-sm leading-snug text-muted">
+          <input
+            type="checkbox"
+            name="gdprConsent"
+            required
+            value="true"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-line text-ink accent-[#111]"
+          />
+          <span>
+            Súhlasím so spracovaním osobných údajov podľa{" "}
+            <Link
+              href="/ochrana-osobnych-udajov"
+              className="text-ink underline underline-offset-2 hover:text-muted"
+              target="_blank"
+            >
+              zásad ochrany osobných údajov
+            </Link>
+            . <span className="text-ink">*</span>
+          </span>
+        </label>
       </div>
 
       {status === "error" && (
@@ -81,11 +103,8 @@ export function ContactForm() {
       )}
 
       <Button type="submit" className="mt-6 w-full" disabled={status === "loading"}>
-        {status === "loading" ? "Odosielam…" : "Odoslať"}
+        {status === "loading" ? "Odosiela sa…" : "Odoslať"}
       </Button>
-      <p className="mt-3 text-center text-xs text-muted">
-        Odoslaním súhlasíte so spracovaním údajov za účelom odpovede.
-      </p>
     </form>
   );
 }

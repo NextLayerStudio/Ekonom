@@ -8,6 +8,9 @@ const schema = z.object({
   email: z.string().email("Neplatný e-mail."),
   phone: z.string().optional().or(z.literal("")),
   message: z.string().min(5, "Správa je príliš krátka."),
+  gdprConsent: z.literal("true", {
+    message: "Potvrďte súhlas so spracovaním osobných údajov.",
+  }),
 });
 
 export async function POST(req: Request) {

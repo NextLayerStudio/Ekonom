@@ -14,9 +14,9 @@ export function ServiceCard({ service }: { service: Service }) {
         </h3>
 
         <p
-          className={`${inter.className} mt-5 w-full text-base font-normal leading-[1.6] text-ink/85`}
+          className={`${inter.className} text-justify-center mt-5 w-full text-base font-normal leading-[1.6] text-ink/85`}
         >
-          {service.short}
+          {service.card}
         </p>
       </div>
 

@@ -6,8 +6,10 @@
   --color-brand-dark: #e6d500;
   --color-ink: #111111;
   --color-muted: #5c5c5c;
-  --color-line: #e6e6e6;
-  --color-placeholder: #d9d9d9;
+  --color-line: #e7e3d8;
+  --color-placeholder: #dcd8cd;
+  --color-cream: #fcfaf5;
+  --color-cream-dark: #f6f2e8;
 
   --font-serif: var(--font-libre-caslon), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-libre-caslon), Georgia, serif;
@@ -19,12 +21,28 @@
 }
 
 :root {
-  --background: #ffffff;
+  --background: #fcfaf5;
   --foreground: #111111;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@layer base {
+  p,
+  li,
+  blockquote {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+}
+
+/* Justified block whose last line is centered — for centered card copy */
+@utility text-justify-center {
+  text-align: justify;
+  text-align-last: center;
 }
 
 body {

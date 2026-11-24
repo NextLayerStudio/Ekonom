@@ -20,7 +20,9 @@ export function Testimonials() {
         </blockquote>
         <div className="mt-8">
           <p className="text-lg font-semibold">{active.name}</p>
-          <p className="text-sm text-muted">{active.role}</p>
+          {active.role ? (
+            <p className="text-sm text-muted">{active.role}</p>
+          ) : null}
         </div>
       </div>
 

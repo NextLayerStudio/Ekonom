@@ -14,9 +14,9 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between md:h-20">
-        <Logo showMark={false} onClick={() => setOpen(false)} />
+        <Logo size="lg" onClick={() => setOpen(false)} />
 
         <nav className="hidden items-center gap-8 md:flex">
           {nav.map((item) => {
@@ -55,7 +55,7 @@ export function Header() {
       </Container>
 
       {open && (
-        <div className="border-t border-line bg-white md:hidden">
+        <div className="border-t border-line bg-cream md:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {nav.map((item) => (
               <Link

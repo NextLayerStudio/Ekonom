@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   },
   description:
     "Kompletný ekonomický servis pre malé a stredné firmy — účtovníctvo, mzdy, dane a ekonomické poradenstvo.",
+  icons: {
+    icon: site.logoImage,
+    apple: site.logoImage,
+  },
 };
 
 export default function RootLayout({
@@ -17,7 +21,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="sk" className={`${libreCaslon.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-white text-ink antialiased">{children}</body>
+      <body className="min-h-screen bg-cream text-ink antialiased">{children}</body>
     </html>
   );
 }

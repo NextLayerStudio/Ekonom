@@ -1,10 +1,7 @@
 import {
-  BookText,
   Users,
   ReceiptText,
   BarChart3,
-  Building2,
-  Lightbulb,
   Handshake,
   ShieldCheck,
   Calculator,
@@ -17,6 +14,9 @@ export type Service = {
   icon: LucideIcon;
   title: string;
   headline: string;
+  /** Text on the homepage service card */
+  card: string;
+  /** Text on the services page */
   short: string;
   includes: string[];
   forWhom: string[];
@@ -27,15 +27,16 @@ export const services: Service[] = [
     slug: "vedenie-uctovnictva",
     icon: Calculator,
     title: "Vedenie účtovníctva",
-    headline: "Jednoduché aj podvojné účtovníctvo",
+    headline: "Podvojné aj jednoduché účtovníctvo",
+    card: "Podvojné aj jednoduché účtovníctvo, spracovanie dokladov na mesačnej báze, príprava DPH, komunikácia s úradmi.",
     short:
-      "Jednoduché aj podvojné účtovníctvo. Mesačné spracovanie dokladov, DPH, komunikácia s úradmi.",
+      "Mesačné spracovanie dokladov, príprava podkladov k DPH, komunikácia s úradmi.",
     includes: [
       "Spracovanie prvotných dokladov",
-      "Vedenie účtovného denníka a hlavnej knihy",
-      "Evidencia DPH a kontrolné výkazy",
+      "Vedenie účtovných agend",
+      "Príprava podkladov k DPH, daňových priznaní a kontrolných výkazov",
       "Ročná účtovná závierka",
-      "Komunikácia s úradmi za vás",
+      "Komunikácia s úradmi za Vás",
     ],
     forWhom: [
       "Živnostníci a SZČO",
@@ -44,18 +45,19 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "mzdy-a-hr",
+    slug: "mzdova-agenda",
     icon: Users,
-    title: "Mzdová agenda a HR",
+    title: "Mzdová agenda",
     headline: "Mzdy, odvody, prihlásenia — všetko v poriadku",
+    card: "Mesačné spracovanie miezd, výkazy do inštitúcií. Prihlášky a odhlášky zamestnancov. Ročné zúčtovanie daní.",
     short:
-      "Výpočet miezd, prihlasovanie zamestnancov, ročné zúčtovanie dane, potvrdenia a výkazy.",
+      "Mesačné spracovanie miezd, výkazy do inštitúcií, prihlášky a odhlášky zamestnancov, ročné zúčtovanie daní.",
     includes: [
       "Mesačné spracovanie miezd",
-      "Prihlášky a odhlášky do poisťovní",
+      "Výkazy do inštitúcií",
+      "Prihlášky a odhlášky zamestnancov",
       "Ročné zúčtovanie dane zo mzdy",
-      "Evidencia dovoleniek a dochádzky",
-      "Personálna a mzdová dokumentácia",
+      "Mzdová dokumentácia",
     ],
     forWhom: [
       "Firmy so zamestnancami",
@@ -68,8 +70,9 @@ export const services: Service[] = [
     icon: ReceiptText,
     title: "Daňové poradenstvo",
     headline: "Legálne menej platiť na daniach",
+    card: "Optimalizácia daňovej záťaže, daňová analýza, príprava daňového priznania. Zastupovanie pri daňovej kontrole.",
     short:
-      "Daňové priznania, optimalizácia daňovej záťaže, zastupovanie pri daňových kontrolách.",
+      "Daňová analýza, optimalizácia daňovej záťaže, zastupovanie pri daňových kontrolách.",
     includes: [
       "Daň z príjmov FO a PO",
       "Optimalizácia daňového základu",
@@ -87,7 +90,8 @@ export const services: Service[] = [
     slug: "financne-vykazy",
     icon: BarChart3,
     title: "Finančné výkazy a reporting",
-    headline: "Viete, kde stojí vaša firma?",
+    headline: "Viete, kde stojí Vaša firma?",
+    card: "Súvaha, výkaz ziskov a strát, cash flow analýzy — prehľad, ktorý potrebujete na rozhodovanie.",
     short:
       "Súvaha, výkaz ziskov a strát, cash flow analýzy — prehľad, ktorý potrebujete na rozhodovanie.",
     includes: [
@@ -104,42 +108,23 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "zakladanie-firmy",
-    icon: Building2,
-    title: "Zakladanie firmy",
-    headline: "Začnite správnou nohou",
-    short:
-      "Pomoc s výberom právnej formy, nastavením účtovníctva od nuly, registrácia na úradoch.",
-    includes: [
-      "Založenie s.r.o. a živnosti",
-      "Príprava zakladateľských dokumentov",
-      "Registrácia na úradoch a daniach",
-      "Nastavenie účtovných procesov",
-      "Poradenstvo pri rozbehu",
-    ],
-    forWhom: [
-      "Začínajúci podnikatelia",
-      "Freelanceri prechádzajúci na s.r.o.",
-      "Zakladatelia startupov",
-    ],
-  },
-  {
     slug: "ekonomicke-poradenstvo",
     icon: Calculator,
     title: "Ekonomické poradenstvo",
     headline: "Stratégia, nie len čísla",
+    card: "Analýza nákladov, cenovej stratégie, plánovanie a finančné prognózy pre rast Vašej firmy.",
     short:
-      "Analýza nákladov, cenovej stratégie, plánovanie a finančné prognózy pre rast vašej firmy.",
+      "Analýza nákladov, cenovej stratégie, plánovanie a finančné prognózy pre rast Vašej firmy.",
     includes: [
       "Nastavenie cenotvorby a marží",
       "Finančné plánovanie a rozpočty",
       "Vyhodnotenie investícií",
-      "Poradenstvo pri raste a expanzii",
+      "Pomoc s výberom právnej formy a registráciami na DÚ, SP a ZP",
       "Sparring partner pre majiteľa",
     ],
     forWhom: [
       "Majitelia riešiaci stratégiu",
-      "Firmy pred väčším rozhodnutím",
+      "Začínajúci podnikatelia",
       "Každý, kto chce rásť s prehľadom",
     ],
   },
@@ -154,12 +139,12 @@ export const values = [
   {
     icon: Users,
     title: "Zrozumiteľnosť",
-    text: "Vysvetlím vám čísla ľudskou rečou, bez zbytočného účtovníckeho žargónu.",
+    text: "Vysvetlíme Vám čísla ľudskou rečou, bez zbytočného účtovníckeho žargónu.",
   },
   {
     icon: ShieldCheck,
     title: "Spoľahlivosť",
-    text: "Termíny sú termíny. Na moju prácu sa môžete spoľahnúť za každých okolností.",
+    text: "Termíny sú termíny. Na našu prácu sa môžete spoľahnúť za každých okolností.",
   },
 ];
 
@@ -176,14 +161,14 @@ export const homeValues = [
     icon: User,
     title: "Ľudský prístup",
     lines: [
-      "Nehovorím v paragrafoch.",
-      "Vysvetlím vám všetko zrozumiteľne.",
+      "Nehovoríme v paragrafoch.",
+      "Vysvetlíme Vám všetko zrozumiteľne.",
     ],
   },
   {
     icon: ShieldCheck,
     title: "Spoľahlivosť",
-    lines: ["Termíny sú pre mňa záväzok,", "nie odporúčanie."],
+    lines: ["Termíny sú pre nás záväzok,", "nie odporúčanie."],
   },
 ];
 
@@ -194,30 +179,28 @@ export const industries = [
   "Gastronómia a pohostinstvo",
   "Stavebníctvo a remeslá",
   "Kreatívny priemysel (agentúry, freelanceri)",
+  "IT sféra",
 ];
 
-export const certifications = [
+export const education = [
   "Vysokoškolské vzdelanie v odbore účtovníctvo a audítorstvo — Ekonomická univerzita v Bratislave",
-  "Certifikovaný účtovník — Slovenská komora certifikovaných účtovníkov (SKCÚ)",
-  "Pravidelné vzdelávanie v oblasti daňovej legislatívy SR",
-  "Člen Slovenskej asociácie podnikových ekonómov",
 ];
 
 export const process = [
   {
     step: "Krok 1",
     title: "Nezáväzná konzultácia",
-    text: "Spoznáme sa, poviete mi o svojej firme a ja navrhnem, ako viem pomôcť.",
+    text: "Spoznáme sa, poviete nám o svojej firme a my navrhneme, ako Vám vieme pomôcť.",
   },
   {
     step: "Krok 2",
     title: "Návrh spolupráce",
-    text: "Pripravím jasnú ponuku s rozsahom služieb a transparentnou cenou.",
+    text: "Pripravíme jasnú ponuku s rozsahom služieb a transparentnou cenou.",
   },
   {
     step: "Krok 3",
     title: "Spustenie",
-    text: "Prevezmem agendu, nastavíme procesy a odovzdávanie podkladov.",
+    text: "Prevezmeme agendu, nastavíme procesy a odovzdávanie podkladov.",
   },
   {
     step: "Krok 4",
@@ -229,20 +212,26 @@ export const process = [
 export const testimonials = [
   {
     quote:
-      "Konečne účtovník, ktorý mi veci vysvetlí po ľudsky. Odkedy spolupracujeme, mám vo firemných financiách poriadok a pokoj.",
-    name: "Jana Kováčová",
-    role: "majiteľka e-shopu",
+      "Oceňujeme osobný prístup, rýchlu komunikáciu a ochotu vždy poradiť. Všetko nám vysvetlia zrozumiteľne a na dôležité termíny nás včas upozornia. Máme istotu, že je o naše účtovníctvo postarané, a môžeme sa naplno venovať podnikaniu.",
+    name: "M&A Consulting",
+    role: "",
   },
   {
     quote:
-      "Happy Gold nám pomohol nastaviť reporting tak, že sa konečne rozhodujeme podľa čísel. Odporúčam každému, kto to s firmou myslí vážne.",
-    name: "Martin Novák",
-    role: "konateľ s.r.o.",
+      "Konečne mám účtovníkov, ktorí nám veci vysvetlia ľudsky a zrozumiteľne. Na otázky dostávam jasné odpovede a pri rozhodovaní sa mám s kým poradiť.",
+    name: "TH-Solutions",
+    role: "",
   },
   {
     quote:
-      "Spoľahlivosť na 100 %. Termíny vždy dodrží a keď mám otázku, ozve sa obratom. Presne to som od účtovníka potreboval.",
-    name: "Peter Horváth",
-    role: "freelancer",
+      "Vyhovuje mi príjemná a priama komunikácia. Poznajú naše podnikanie, pamätajú si, čo riešime, a nemusíme pri každej otázke vysvetľovať všetko odznova. Spoluprácu určite odporúčame.",
+    name: "MV-Soft",
+    role: "",
+  },
+  {
+    quote:
+      "Pri rozbiehaní podnikania som mala množstvo otázok. Trpezlivo nám vysvetlili naše povinnosti a pomohli nastaviť všetko dôležité aj nad rámec bežných účtovných služieb. Veľmi nám to uľahčilo začiatky.",
+    name: "Cukríková Janka",
+    role: "",
   },
 ];
