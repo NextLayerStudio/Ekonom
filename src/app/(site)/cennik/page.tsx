@@ -19,6 +19,77 @@ const included = [
   "Bez skrytých poplatkov po spracovaní daňového priznania",
 ];
 
+const itemCounts = [50, 75, 100, 150, 200];
+
+const packages = [
+  {
+    name: "Základný paušál",
+    scope: "DPPO, DzDIV, DMV",
+    prices: [80, 100, 120, 160, 200],
+  },
+  {
+    name: "Základný paušál + zamestnávateľ",
+    scope: "DPPO, DzDIV, DMV, DZČ",
+    prices: [90, 110, 130, 170, 210],
+  },
+  {
+    name: "Základný paušál + mesačný platca DPH",
+    scope: "DPPO, DzDIV, DMV, DPHM",
+    prices: [110, 130, 150, 190, 230],
+  },
+  {
+    name: "Základný paušál + mesačný platca DPH a zamestnávateľ",
+    scope: "DPPO, DzDIV, DMV, DPHM, DZČ",
+    prices: [120, 140, 160, 200, 240],
+  },
+];
+
+const extras = [
+  {
+    title: "Spracovanie miezd a odvodov",
+    rows: [
+      {
+        label: "Spracovanie mzdy pracovníka TPP / VPP / dohoda",
+        unit: "ks / mes",
+        price: "10 €",
+      },
+    ],
+  },
+  {
+    title: "Spracovanie evidencie majetku",
+    rows: [
+      { label: "Do 5 ks HM a NM", unit: "mes", price: "15 €" },
+      { label: "Do 10 ks HM a NM", unit: "mes", price: "25 €" },
+    ],
+  },
+  {
+    title: "Spracovanie výstupov — dane",
+    rows: [
+      {
+        label: "DP FO — paušálne náklady",
+        unit: "ks",
+        price: "50 – 70 €",
+      },
+      { label: "DP FO — závislá činnosť", unit: "ks", price: "30 €" },
+      {
+        label: "DP FO — závislá činnosť zo zahraničia",
+        unit: "ks",
+        price: "100 €",
+      },
+    ],
+  },
+];
+
+const abbreviations = [
+  ["DPPO", "daň z príjmov právnických osôb"],
+  ["DzDIV", "daň z dividend"],
+  ["DMV", "daň z motorových vozidiel"],
+  ["DZČ", "daň zo závislej činnosti"],
+  ["DPHM", "DPH — mesačný platca"],
+  ["DP FO", "daňové priznanie fyzickej osoby"],
+  ["HM / NM", "hmotný / nehmotný majetok"],
+];
+
 const individualPoints = [
   "Balíček služieb podľa potrieb Vašej firmy",
   "Platíte len za to, čo skutočne potrebujete",
@@ -136,6 +207,113 @@ export default function PricingPage() {
               </ButtonLink>
             </article>
           </div>
+        </Container>
+      </section>
+
+      {/* Detailed price list */}
+      <section className="border-t border-line bg-cream-dark py-20 md:py-28">
+        <Container>
+          <span className="mb-3 inline-block text-xs uppercase tracking-[0.25em] text-muted">
+            Podrobný cenník
+          </span>
+          <h2 className="text-3xl md:text-4xl">Mesačné paušály</h2>
+          <p
+            className={`${inter.className} mt-4 max-w-2xl text-left text-base leading-relaxed text-muted`}
+          >
+            Cena závisí od počtu účtovných položiek za mesiac. Čím viac
+            položiek, tým nižšia cena za každú z nich.
+          </p>
+
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-line bg-white">
+            <table
+              className={`${inter.className} w-full min-w-[720px] border-collapse text-left text-sm`}
+            >
+              <thead>
+                <tr className="border-b border-line bg-cream">
+                  <th scope="col" className="px-5 py-4 font-semibold text-ink">
+                    Počet položiek
+                  </th>
+                  {itemCounts.map((count) => (
+                    <th
+                      key={count}
+                      scope="col"
+                      className="px-4 py-4 text-right font-semibold tabular-nums text-ink"
+                    >
+                      {count}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {packages.map((pkg, i) => (
+                  <tr
+                    key={pkg.name}
+                    className={i < packages.length - 1 ? "border-b border-line" : ""}
+                  >
+                    <th scope="row" className="px-5 py-4 font-normal">
+                      <span className="block font-semibold text-ink">
+                        {pkg.name}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-muted">
+                        {pkg.scope}
+                      </span>
+                    </th>
+                    {pkg.prices.map((price, j) => (
+                      <td
+                        key={j}
+                        className={`px-4 py-4 text-right tabular-nums text-ink ${
+                          j === 0 ? "font-semibold" : ""
+                        }`}
+                      >
+                        {price} €
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 className="mt-20 text-3xl md:text-4xl">Doplnkové služby</h2>
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {extras.map((group) => (
+              <div
+                key={group.title}
+                className="rounded-2xl border border-line bg-white p-6 md:p-7"
+              >
+                <h3 className="text-lg leading-snug">{group.title}</h3>
+                <ul className={`${inter.className} mt-5 divide-y divide-line`}>
+                  {group.rows.map((row) => (
+                    <li
+                      key={row.label}
+                      className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0"
+                    >
+                      <span className="text-sm leading-snug text-ink">
+                        {row.label}
+                        <span className="mt-0.5 block text-xs text-muted">
+                          {row.unit}
+                        </span>
+                      </span>
+                      <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
+                        {row.price}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <dl
+            className={`${inter.className} mt-12 grid grid-cols-1 gap-x-8 gap-y-2 text-xs text-muted sm:grid-cols-2 lg:grid-cols-4`}
+          >
+            {abbreviations.map(([abbr, meaning]) => (
+              <div key={abbr} className="flex gap-2">
+                <dt className="font-semibold text-ink">{abbr}</dt>
+                <dd>{meaning}</dd>
+              </div>
+            ))}
+          </dl>
         </Container>
       </section>
 

@@ -31,11 +31,15 @@ html {
 
 @layer base {
   p,
-  li,
   blockquote {
     text-align: justify;
     hyphens: auto;
     -webkit-hyphens: auto;
+  }
+
+  li {
+    text-align: left;
+    hyphens: manual;
   }
 }
 
